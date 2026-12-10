@@ -12,8 +12,18 @@ This site and the project web apps share one brand kit, rb-brand: the same logo,
 
 The analysis runs as a Python Worker on Cloudflare, reading its road, county, and population data from a D1 database. It replaced the project's earlier C++ program in November 2026. There are two ways to use it:
 
-- **The map page**, served by the Worker: click a start point, run, and see the reachable area and the county table.
+- **The map page**, served by the Worker at [roads.rockybranches.com](https://roads.rockybranches.com): click a start point, run, and see the reachable area and the county table.
 - **The command-line client**, which sends the same requests and saves the report files.
+
+### A worked example
+
+![The rb-road-network map page after a 75 km run from Atlanta: the form and six summary figures on the left, and on the right a map with the reachable area shaded in five bands of road distance inside a dashed circle.](/images/projects/rb-road-network/map-page-atlanta.jpg)
+
+*A 75 km run from a start point in Atlanta, on the live map page.*
+
+This run reaches 11,669 km² in 33 Georgia counties. Their population rises from 6,009,626 in 2015 to 7,293,923 in 2030, an increase of 21.4%, and at 4.5 tons per person the 2030 population implies 32,822,654 tons of material.
+
+The shaded area is what can be reached by road, in bands of 15 km. The dashed circle is the same 75 km in a straight line, so the gap between the two shows how much less ground the roads cover than a radius on a map suggests. One of the 33 counties, Pickens, is touched by only 0.2 km² of reachable area: the option to leave out barely touched counties is for cases like this.
 
 ### How it works
 
@@ -25,12 +35,14 @@ A county is included when the reachable area touches it; an option leaves out co
 
 ### The map page
 
-- **Analyze:** set the start point by clicking the map or typing coordinates, then run. The reachable area is drawn in five bands of road distance, with a legend, a label on the start point, and a button that zooms to the area.
-- **Downloads:** the population table in LaTeX, the reachable area as GeoJSON, and the map as a PNG image. A fully detailed GeoJSON, with every reached 250 m cell, is built in the background and offered when it is ready.
-- **Saved:** every analysis is stored, and each has a link that opens it again.
-- **Batches:** upload a CSV with `site`, `lat`, and `lon` columns, up to 500 sites. Sites run one at a time, so a batch can be stopped and resumed, and it ends with a summary CSV of one line per site.
+The page has a form and results on the left and the map on the right. Under its title it names the road and county datasets it is reading.
 
-The deployed Worker is private: it sits behind Cloudflare Access, so the map page and the API both need a sign-in.
+- **Analyze:** set the start point by clicking the map or typing coordinates, give the run an optional name, and set the road distance (75 km by default) and the tons per person (4.5 by default). Under "More options", a minimum reachable area leaves out counties that are barely touched.
+- **Results:** six figures sum up the run: the number of counties, the population in 2015 and in 2030, the growth between them, the tons needed in 2030, and the reachable area. Below them, a table lists every county with its population for 2010, 2015, 2020, 2025, and 2030 and its reachable area in km², with a total row.
+- **Map:** the reachable area is drawn in five bands of road distance, with a legend, a label on the start point, a dashed circle at the same distance in a straight line, and a button that zooms to the area.
+- **Downloads:** the population table in LaTeX, the reachable area as GeoJSON, and the map as a PNG image. A fully detailed GeoJSON, with every reached 250 m cell, is built in the background and offered when it is ready.
+- **Saved:** every analysis is stored and listed with its name or coordinates, date, distance, county count, and population. Each has a link that opens it again.
+- **Batches:** upload a CSV with `site`, `lat`, and `lon` columns, up to 500 sites, with an optional batch name and the same distance and tons settings. Sites run one at a time, so a batch can be stopped and resumed, and it ends with a summary CSV of one line per site.
 
 ### Command-line client
 
@@ -54,11 +66,43 @@ These two maps come from the earlier C++ program. The Worker reports the same ki
 
 *A second sample result from the earlier program, for another site.*
 
++ [Live site](https://roads.rockybranches.com)
 + [Source code](https://github.com/rockybranches/rb-road-network)
 
 ## rb-rimrock
 
-A collaborative project supporting the Rimrock-Snowstorm mining project in Nevada, USA. **rb-rimrock** is a Python pipeline and command-line tool (`rimrock`) that loads drill-hole assay data, correlates element concentrations against gold (Au), and produces bar plots, pie charts, and interactive map popups using `geopandas`, `plotly`, and `folium`. A FastAPI web interface serves the results, and the data can be packaged into a database for Cloudflare D1.
+A collaborative project supporting the Rimrock-Snowstorm mining project in Nevada, USA. **rb-rimrock** brings the records of the 2007 to 2008 exploration program at the Rimrock Prospect, in the Sheep Creek Range of Lander County, into one database and one web app: the lab certificates, the geologic logs, the core photos, the X-ray diffraction report, and the published paper. Every assay, log entry, and core-box photo is tied to its hole and depth, so a reader can go from a grade in a table to the rock it came from.
+
+The site holds:
+
+- **6 core holes** (5 angled, 1 vertical), with 8,281 feet of core (2,524 m)
+- **1,623 assayed core intervals**, with 58,468 lab results on 16 ALS Chemex certificates
+- **1,659 logged 5-foot intervals** from the geologic logs
+- **1,134 photos and scans**, 994 of them core boxes
+- **143 surface rock-chip samples** from 2007, and 8 X-ray diffraction samples
+
+### The site
+
+![The drill hole page for core hole R9: hole details and a lithology bar at the top, a strip log of lithology, gold, silver, arsenic, lead, and gold weight against depth on the left, and on the right the log entry and assay values for the interval at 573 feet.](/images/projects/rb-rimrock/drill-hole-r9.png)
+
+*Core hole R9 with a depth selected: the strip log, and that interval's log entry and assay.*
+
+- **Overview:** a map of the drill collars and hole traces on a USGS topographic base, with an optional overlay of the gold-weighted surface correlation; the holes in 3D, with each assayed interval colored and sized by its gold or silver grade; and a table of the highest-grade intervals, where a click opens the hole at that depth.
+- **Drill holes:** one page for each hole. A strip log shows lithology, gold, silver, two elements of the reader's choice, and a gold co-enrichment weight against depth. Clicking a depth shows that interval's log entry, its full assay, and the photo of its core box. Below the log are every core-box photo from top to bottom, the elements that track gold in that hole, its lab certificates, and its X-ray diffraction samples.
+- **Geochemistry:** a correlation matrix of the 36 analyzed elements, by rank or on log values, for all holes or one; a heatmap of which elements travel with gold, hole by hole; a cross-plot of any two elements with one hole highlighted; and a comparison of the core with the 2007 surface rock chips.
+- **Mineralogy:** the X-ray diffraction results from the Nevada Bureau of Mines and Geology laboratory: the minerals found in each sample, the scans drawn so that up to three can be compared, and the original diffractograms.
+- **Photos:** the archive of photos and scans, filtered by kind and by hole. Each core-box photo is tied to its depth interval and opens the hole there.
+- **Library:** the documents behind the data: the 2010 Geological Society of Nevada paper by Capps, Noble, and Jorgensen, with its text and figures; a 2022 preliminary analysis of the surface geochemistry; the X-ray diffraction report; two downhole surveys; the core logging codes; and the list of ALS Chemex certificates.
+
+The site has a light and a dark theme.
+
+### How it is built
+
+The web app is a Python Worker on Cloudflare, written with FastAPI, over a D1 database. The page, the photos, and the document pages are static files, so only the data API runs Python. Heavy results, such as the correlation matrices, are computed when the database is built, not on each request. The charts, maps, and page blocks come from rb-viz.
+
+The same repository holds the `rimrock` command-line tool that builds all of it. It imports the per-hole drill logs and assays, correlates element concentrations against gold (Au), writes per-hole reports with bar charts, pie charts, and a map, builds the database from the raw archives, prepares the photos and document pages, and copies the database to D1.
+
+The gold co-enrichment weight on the strip log is not a statistical correlation. For each sample, it multiplies each element's normalized value by gold's and sums the products, so it is high where an element and gold are both high.
 
 + [Project site](https://rb-rimrock.rockybranches.com)
 + [Source code](https://github.com/rockybranches/rb-rimrock)
