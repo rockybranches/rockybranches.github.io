@@ -1,0 +1,75 @@
+/* Click-to-enlarge view for content images. Markup and script: layouts/partials/image_lightbox.html. */
+.lightbox-zoomable { cursor: zoom-in; }
+.lightbox-zoomable:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 2px; }
+
+.lightbox {
+  /* Fill the viewport; the image is centred within. */
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 2rem 1rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  animation: lightbox-fade 160ms ease-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 12, 18, 0.88);
+  backdrop-filter: blur(2px);
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: calc(100dvh - 7rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  background: #fff;
+}
+
+.lightbox__img--round { border-radius: 50%; }
+
+.lightbox__caption {
+  margin: 0;
+  max-width: 60ch;
+  color: #eee;
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.lightbox__hint {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+}
+
+/* Touch-only devices get "Tap"; anything with a mouse or trackpad gets "Click". */
+.lightbox__hint--touch { display: none; }
+
+@media (hover: none) and (pointer: coarse) {
+  .lightbox__hint--pointer { display: none; }
+  .lightbox__hint--touch { display: inline; }
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] { animation: none; }
+}
