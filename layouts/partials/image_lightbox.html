@@ -1,0 +1,90 @@
+{{- /*
+  Click-to-enlarge view for images in page content (.md-content).
+  Click an image, or focus it and press Enter or Space, to view it full size with its alt text
+  as a caption; click anywhere, press Esc, or use the Close button to close.
+  Images inside links or buttons are left alone so those still work. To keep an image out,
+  give it (or a parent element) the attribute data-no-zoom.
+  Styles: assets/css/extended/image-lightbox.css.
+*/ -}}
+<dialog class="lightbox" aria-label="Full-size image. Click or press Escape to close.">
+  <button type="button" class="lightbox__close">Close</button>
+  <img class="lightbox__img" alt="">
+  <p class="lightbox__caption" hidden></p>
+  <span class="lightbox__hint" aria-hidden="true">
+    <span class="lightbox__hint--pointer">Click anywhere or press Esc to close</span>
+    <span class="lightbox__hint--touch">Tap anywhere to close</span>
+  </span>
+</dialog>
+
+<script>
+(() => {
+  const dialog = document.querySelector('dialog.lightbox');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+
+  const bigImg = dialog.querySelector('.lightbox__img');
+  const caption = dialog.querySelector('.lightbox__caption');
+  let opener = null;
+
+  const isZoomable = (img) => !img.closest('a, button, dialog, [data-no-zoom]');
+
+  // Mark images so they get a zoom-in cursor and can be reached from the keyboard.
+  document.querySelectorAll('.md-content img').forEach((img) => {
+    if (!isZoomable(img)) return;
+    img.classList.add('lightbox-zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', img.alt ? 'View full size: ' + img.alt : 'View image full size');
+  });
+
+  const zoomableTarget = (e) =>
+    e.target instanceof Element ? e.target.closest('img.lightbox-zoomable') : null;
+
+  const open = (img) => {
+    opener = img;
+    bigImg.src = img.currentSrc || img.src;
+    bigImg.alt = img.alt;
+    // A round image, such as a portrait, stays round when enlarged.
+    bigImg.classList.toggle('lightbox__img--round', getComputedStyle(img).borderRadius === '50%');
+    caption.textContent = img.alt;
+    caption.hidden = !img.alt;
+    dialog.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  };
+
+  const close = () => {
+    if (dialog.open) dialog.close();
+  };
+
+  document.addEventListener('click', (e) => {
+    const img = zoomableTarget(e);
+    if (img) open(img);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const img = zoomableTarget(e);
+    if (!img || e.target !== img) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (!e.repeat) open(img);
+    }
+  });
+
+  // A click anywhere closes: the Close button, the image, the caption, or the backdrop.
+  dialog.addEventListener('click', close);
+  // Enter and Space close too, mirroring how it was opened. Esc is built into <dialog>.
+  dialog.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    bigImg.removeAttribute('src');
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
+  });
+})();
+</script>
