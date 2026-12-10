@@ -84,4 +84,4 @@ Behind every engagement is my own custom software factory: the tools and practic
 - **LinkedIn:** [linkedin.com/in/robbie-capps](https://linkedin.com/in/robbie-capps)
 - **Upwork:** [Robbie C. on Upwork](https://www.upwork.com/freelancers/~019ba64d65d028cbc6)
 
-Prefer GitHub? You can still open an issue at [github.com/rockybranches](https://github.com/rockybranches).
+Prefer GitHub? You can still [open an issue](https://github.com/rockybranches/rockybranches.github.io/issues) on this site's repository.
