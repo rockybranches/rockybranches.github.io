@@ -1,8 +1,11 @@
-baseURL = 'https://rockybranches.github.io'
+baseURL = 'https://rockybranches.com/'
 locale = 'en-us'
 title = 'Rocky Branches'
 theme = 'PaperMod'
 publishDir = 'public'
+
+# The site has no tagged posts, so skip the empty Categories and Tags pages.
+disableKinds = ['taxonomy', 'term']
 
 enableRobotsTXT = true
 copyright = '© Rocky Branches, LLC'
@@ -79,10 +82,6 @@ copyright = '© Rocky Branches, LLC'
     name = 'Projects'
     url = '/projects/'
     weight = 30
-
-[taxonomies]
-  category = 'categories'
-  tag = 'tags'
 
 [markup.goldmark.renderer]
   unsafe = true

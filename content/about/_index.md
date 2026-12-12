@@ -1,5 +1,6 @@
 ---
 title: About
+description: "Rocky Branches is a scientific consultancy for research and industry teams: scientific computing, geospatial analysis, infrastructure, developer tooling and AI pipelines."
 ---
 
 Rocky Branches is a scientific consultancy. We help research and industry teams with scientific computing, geospatial analysis, infrastructure automation, developer tooling, and AI and data pipelines.
