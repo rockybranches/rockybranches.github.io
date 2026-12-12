@@ -13,3 +13,5 @@
 
 # cloudflare
 .wrangler/
+.direnv/
+result
