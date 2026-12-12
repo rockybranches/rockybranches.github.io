@@ -1,5 +1,6 @@
 ---
 title: Projects
+description: "Open source projects from Rocky Branches: road-distance market analysis, a drill-hole data pipeline, shared data visualization and GIS tooling."
 ---
 
 Open source projects from Rocky Branches.
