@@ -3,8 +3,6 @@ title: Projects
 description: "Open source projects from Rocky Branches: road-distance market analysis, a drill-hole data pipeline, shared data visualization and GIS tooling."
 ---
 
-Open source projects from Rocky Branches.
-
 This site and the project web apps share one brand kit, rb-brand: the same logo, colors, icons, and layout patterns, defined in one place and inherited everywhere else. The rb-road-network map page and the rb-rimrock site carry the same mark and colors as this site, and rb-viz uses the brand's neutral colors for chart grid lines and annotations.
 
 ## rb-road-network
