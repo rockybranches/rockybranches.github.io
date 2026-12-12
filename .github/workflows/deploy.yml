@@ -1,4 +1,4 @@
-name: Deploy Hugo site to GitHub Pages
+name: Deploy redirects to GitHub Pages
 
 on:
   push:
@@ -37,6 +37,8 @@ jobs:
           extended: true
       - name: Build
         run: hugo --minify
+      - name: Replace pages with redirects to rockybranches.com
+        run: python3 scripts/pages-redirects.py ./public
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

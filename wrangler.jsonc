@@ -1,11 +1,15 @@
 {
     "name": "rockybranches-github-io",
     "compatibility_date": "2026-07-02",
+    // The Worker runs first so it can redirect www to rockybranches.com.
+    "main": "./src/worker.js",
     "build": {
         "command": "chmod a+x ./scripts/build.sh && ./scripts/build.sh"
     },
     "assets": {
         "directory": "./public",
+        "binding": "ASSETS",
+        "run_worker_first": true,
         "not_found_handling": "404-page"
     },
     "observability": {
