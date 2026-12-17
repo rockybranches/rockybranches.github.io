@@ -13,6 +13,7 @@ copyright = '© Rocky Branches, LLC'
 [params]
   description = 'Scientific consultancy and professional services'
   author = 'Rocky Branches, LLC'
+  platformURL = 'https://app.rockybranches.com/'
   defaultTheme = 'auto'
   ShowReadingTime = false
   ShowShareButtons = false
