@@ -70,7 +70,7 @@ These two maps come from the earlier C++ program. The Worker reports the same ki
 
 ## rb-rimrock
 
-A collaborative project supporting the Rimrock-Snowstorm mining project in Nevada, USA. **rb-rimrock** brings the records of the 2007 to 2008 exploration program at the Rimrock Prospect, in the Sheep Creek Range of Lander County, into one database and one web app: the lab certificates, the geologic logs, the core photos, the X-ray diffraction report, and the published paper. Every assay, log entry, and core-box photo is tied to its hole and depth, so a reader can go from a grade in a table to the rock it came from.
+An illustrative sample report, an example of the output rb-assay produces from historic exploration records. **rb-rimrock** brings the records of the 2007 to 2008 exploration program at the Rimrock Prospect, in the Sheep Creek Range of Lander County, into one database and one web app: the lab certificates, the geologic logs, the core photos, the X-ray diffraction report, and the published paper. Every assay, log entry, and core-box photo is tied to its hole and depth, so a reader can go from a grade in a table to the rock it came from.
 
 The site holds:
 

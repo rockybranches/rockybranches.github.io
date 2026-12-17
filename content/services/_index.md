@@ -1,6 +1,6 @@
 ---
 title: "Consulting services"
-description: "Robbie Capps, PhD, turns field data, legacy files and large time series into GIS packages, dashboards and data pipelines. Part-time consulting through Rocky Branches, LLC."
+description: "I turn field data, legacy files and large time series into GIS packages, dashboards and data pipelines."
 ShowToc: false
 ---
 
@@ -32,8 +32,8 @@ If you have scattered reports, legacy files, field data or a large time-series d
 
 ## Selected work
 
-### [Rimrock Prospect dashboard](https://rb-rimrock.rockybranches.com)
-A public dashboard for the 2007–2008 Phase 1 exploration program at the Rimrock Prospect in the Sheep Creek Range, Lander County, Nevada.
+### [Rimrock Prospect sample report](https://rb-rimrock.rockybranches.com)
+An illustrative sample report, an example of what rb-assay produces: the records of the 2007–2008 Phase 1 exploration program at the Rimrock Prospect in the Sheep Creek Range, Lander County, Nevada, as one report you can explore.
 
 - **The data:** 6 core holes, 8,281 feet of core, 1,623 assayed intervals and 58,468 lab results from 16 ALS certificates, plus 1,659 logged 5-foot intervals and 1,134 photos and scans.
 - **What you can do:** see the collars and hole traces on a topographic map, view assays in 3D sized and coloured by grade, jump from a table of the highest-grade intervals straight to that depth in the hole, and browse geochemistry, XRD mineralogy, core-box photos and a report library.
@@ -49,7 +49,7 @@ Pick a start point and a distance by road, and the tool finds the area reachable
 ### Health data at scale (Teladoc Health)
 As Data Scientist III, I built the end-to-end pipeline that processed about 28.8 million rows of continuous glucose monitor data for 10,000+ users and produced weekly, human-readable recommendations.
 
-### [Time2Eat](https://time2eat.pfun.app)
+### [time2eat](https://time2eat.pfun.app)
 A live web app that suggests when to eat based on how you feel today. You pick how you're feeling and, if you like, your usual meal times, and it returns a meal-timing suggestion drawn from precomputed simulations of a circadian and glucose model, with a chat panel for follow-up questions. I designed and built it end to end. It's for exploration, not medical advice.
 
 ### [Girth](https://girth.pfun.app)
