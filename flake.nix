@@ -31,6 +31,8 @@
             # project tooling
             actionlint # .github/workflows/deploy.yml
             wrangler # wrangler.jsonc
+            # blog
+            hugo
           ];
         };
       });
